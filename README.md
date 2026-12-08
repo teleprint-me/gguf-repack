@@ -1,7 +1,7 @@
 # GGUF Repack
 
 `gguf-py` on its own does not ship the conversion utilities or the model modules that live in `llama.cpp`.  
-`gguf-repack` pulls those pieces into a single repository and builds a wheel that contains the full set of tools, so you can convert Hugging‑Face models to GGUF, quantise them, and use them with `llama.cpp` without any manual copy‑paste.
+`gguf-repack` pulls those pieces into a single repository and builds a wheel that contains the full set of tools, so you can convert Hugging‑Face models to GGUF, quantize them, and use them with `llama.cpp` without any manual copy‑paste.
 
 ## Setup
 
@@ -36,7 +36,7 @@ python -m gguf /mnt/models/openai/gpt-oss-20b/ \
     --outtype bf16
 ```
 
-Once the GGUF file is created you can quantise it with the `llama.cpp` tool:
+Once the GGUF file is created you can quantize it with the `llama.cpp` tool:
 
 ```bash
 # Convert select tensors from bf16 to q8_0
