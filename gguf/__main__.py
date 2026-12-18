@@ -205,7 +205,7 @@ def main() -> None:
     if args.remote:
         hf_repo_id = args.model
         from huggingface_hub import snapshot_download
-        allowed_patterns = ["LICENSE", "*.json", "*.md", "*.txt", "tokenizer.model"]
+        allowed_patterns = ["LICENSE", "*.jinja", "*.json", "*.md", "*.txt", "tokenizer.model"]
         if args.sentence_transformers_dense_modules:
             # include sentence-transformers dense modules safetensors files
             allowed_patterns.append("*.safetensors")
@@ -268,6 +268,9 @@ def main() -> None:
             assert hparams.get("vision_encoder") is not None, "This model does not support multimodal"
             from gguf.conversion.pixtral import PixtralModel
             model_class = PixtralModel
+        elif hparams.get("gdp") is not None and hparams.get("hybrid_layer_pattern"):
+            from gguf.conversion.nemochonk import NemoChonkModel
+            model_class = NemoChonkModel
         elif hparams.get("moe") is not None and hparams.get("dsa") is not None:
             from gguf.conversion.mistral4 import MistralLarge4Model
             model_class = MistralLarge4Model
